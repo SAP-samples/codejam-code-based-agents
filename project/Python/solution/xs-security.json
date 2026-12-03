@@ -1,0 +1,11 @@
+{
+  "xsappname": "investigator-crew-a2a",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    { "name": "$XSAPPNAME.run", "description": "Run investigation" }
+  ],
+  "role-templates": [
+    { "name": "Investigator", "scope-references": ["$XSAPPNAME.run"] }
+  ],
+  "authorities": ["$XSAPPNAME.run"]
+}

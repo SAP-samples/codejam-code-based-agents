@@ -198,7 +198,7 @@ flowchart LR
 
 **Issue**: `AttributeError: 'module' object has no attribute 'RetrievalAPIClient'`
 
-- **Solution**: `pip install sap-ai-sdk-gen`
+- **Solution**: `pip install sap-ai-sdk-gen==6.10.0`
 
 **Issue**: Pipeline not found or authentication error
 

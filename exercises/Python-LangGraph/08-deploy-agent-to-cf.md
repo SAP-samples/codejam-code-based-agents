@@ -69,7 +69,6 @@ from a2a.types import (
     AgentCapabilities,
     AgentSkill,
 )
-from fastapi.middleware.cors import CORSMiddleware
 
 from investigator_graph import investigator_graph
 from payload import payload
@@ -226,13 +225,6 @@ handler = DefaultRequestHandler(
 )
 app = A2AFastAPIApplication(agent_card=agent_card, http_handler=handler).build()
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
 
 @app.get("/health")
 def health():
@@ -262,31 +254,31 @@ if __name__ == "__main__":
 
 ```
 # A2A SDK with HTTP server support
-a2a-sdk[http-server]==0.3.25
+a2a-sdk[http-server]==0.3.26
 # ASGI server for running the FastAPI app
-uvicorn[standard]
+uvicorn[standard]==0.52.4
 # LangGraph multi-agent framework
-langgraph
+langgraph==1.1.10
 # LangGraph supervisor pattern
-langgraph-supervisor
+langgraph-supervisor==0.0.31
 # LangChain core (tools, messages)
-langchain-core
+langchain-core==1.8.5
 # LiteLLM integration for LangChain
-langchain-litellm
+langchain-litellm==0.12.0
 # LLM interaction with SAP Generative AI Hub
-litellm
+litellm==1.111.1
 # Environment configuration
-python-dotenv
+python-dotenv==1.2.4
 # Data validation
-pydantic
+pydantic==2.12.5
 # HTTP client
-httpx
+httpx==0.28.1
 # HTTP requests
-requests
+requests==2.34.2
 # SAP AI Core SDK for integration with SAP Generative AI Hub
 sap-ai-sdk-base==3.4.0
-sap-ai-sdk-core==3.3.0
-sap-ai-sdk-gen==6.7.0
+sap-ai-sdk-core==3.5.0
+sap-ai-sdk-gen==6.10.0
 ```
 
 ---

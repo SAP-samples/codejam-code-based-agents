@@ -102,43 +102,43 @@ python3 --version
 _macOS / Linux_
 
 ```bash
-python3 -m venv ~/projects/codejam-code-based-agents/env --upgrade-deps
+python3 -m venv ~/projects/codejam-code-based-agents/.venv --upgrade-deps
 ```
 
 _Windows (PowerShell)_
 
 ```powershell
-python -m venv .\env --upgrade-deps
+python -m venv .\.venv --upgrade-deps
 ```
 
-👉 Activate the `env` virtual environment like this and make sure it is activated:
+👉 Activate the `.venv` virtual environment like this and make sure it is activated:
 
 _macOS / Linux_
 
 ```bash
-source ~/projects/codejam-code-based-agents/env/bin/activate
+source ~/projects/codejam-code-based-agents/.venv/bin/activate
 ```
 
 _Windows (PowerShell)_
 
 ```powershell
-.\env\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 ```
 
 _Windows (Command Prompt)_
 
 ```cmd
-.\env\Scripts\activate.bat
+.\.venv\Scripts\activate.bat
 ```
 
-> ℹ️ If PowerShell blocks script execution, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` and then run `./env/Scripts/Activate.ps1` again.
+> ℹ️ If PowerShell blocks script execution, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` and then run `./.venv/Scripts/Activate.ps1` again.
 
 ![venv](/exercises/data/images/venv.png)
 
 👉 Install LangGraph, LangChain, LiteLLM, and python-dotenv using the following `pip install` command:
 
 ```bash
-pip install --require-virtualenv langgraph langchain-core langchain-litellm litellm==1.82.6 python-dotenv
+python3 -m pip install langgraph==1.1.10 langchain-core==1.8.5 langchain-litellm==0.12.0 litellm==1.111.1 python-dotenv==1.2.4
 ```
 
 > In case you see a message in BAS asking you to create an isolated environment, click on `Don't show again`.

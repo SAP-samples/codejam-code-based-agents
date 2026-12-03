@@ -367,7 +367,7 @@ In the next exercise, you'll finalize the **Lead Detective prompt** to synthesiz
 
   _macOS / Linux / BAS_
   ```bash
-  pip install litellm==1.82.6
+  pip install litellm==1.111.1
   ```
 
 **Issue**: `Error: Model sap/sonar-pro not found` or `404`
