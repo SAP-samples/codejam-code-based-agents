@@ -310,7 +310,7 @@ If you're also doing the CrewAI (Python) version of this CodeJam, here's how the
 - **Solution**: Install the required packages:
 
 ```bash
-pip install langgraph langchain-litellm langchain-core
+pip install langgraph==1.1.10 langchain-litellm==0.12.0 langchain-core==1.8.5
 ```
 
 **Issue**: `AuthenticationError` or `401 Unauthorized`

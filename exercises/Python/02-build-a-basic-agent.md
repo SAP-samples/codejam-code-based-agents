@@ -214,20 +214,20 @@ In the following exercises, you will:
 
 _macOS / Linux - Activate environment and install_
 ```bash
-source ~/projects/codejam-code-based-agents/env/bin/activate
-pip install crewai litellm
+source ~/projects/codejam-code-based-agents/.venv/bin/activate
+pip install crewai==1.15.47 litellm==1.111.1
 ```
 
 _Windows (PowerShell) - Activate environment and install_
 ```powershell
-.\env\Scripts\Activate.ps1
-pip install crewai litellm
+.\.venv\Scripts\Activate.ps1
+pip install crewai==1.15.47 litellm==1.111.1
 ```
 
 _Windows (Command Prompt) - Activate environment and install_
 ```cmd
-.\env\Scripts\activate.bat
-pip install crewai litellm
+.\.venv\Scripts\activate.bat
+pip install crewai==1.15.47 litellm==1.111.1
 ```
 
 ---

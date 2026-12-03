@@ -69,7 +69,6 @@ from a2a.types import (
     AgentCapabilities,
     AgentSkill,
 )
-from fastapi.middleware.cors import CORSMiddleware
 
 from investigator_crew import InvestigatorCrew
 from payload import payload
@@ -222,13 +221,6 @@ handler = DefaultRequestHandler(
 )
 app = A2AFastAPIApplication(agent_card=agent_card, http_handler=handler).build()
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
 
 @app.get("/health")
 def health():
@@ -260,25 +252,25 @@ Your current `requirements.txt` doesn't include the A2A server libraries. You ne
 
 ```
 # Core CrewAI agent framework with A2A protocol support
-crewai[a2a]
-# A2A SDK with HTTP server support
-a2a-sdk[http-server]
+crewai[a2a]==1.15.47
+# A2A SDK with HTTP server support (crewai[a2a] requires the 0.3.x series)
+a2a-sdk[http-server]==0.3.26
 # LLM interaction with SAP Generative AI Hub
-litellm==1.82.6
+litellm==1.111.1
 # Environment configuration
-python-dotenv
+python-dotenv==1.2.4
 # Data validation
-pydantic
+pydantic==2.12.5
 # HTTP client
-httpx
+httpx==0.28.1
 # HTTP requests
-requests
+requests==2.34.2
 # YAML configuration files
-PyYAML
+PyYAML==6.0.4
 # SAP AI Core SDK for integration with SAP Generative AI Hub
 sap-ai-sdk-base==3.4.0
-sap-ai-sdk-core==3.3.0
-sap-ai-sdk-gen==6.7.0
+sap-ai-sdk-core==3.5.0
+sap-ai-sdk-gen==6.10.0
 ```
 ---
 

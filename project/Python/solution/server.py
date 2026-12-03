@@ -18,10 +18,13 @@ from a2a.types import (
     AgentCapabilities,
     AgentSkill,
 )
-from fastapi.middleware.cors import CORSMiddleware
-
 from investigator_crew import InvestigatorCrew
 from payload import payload
+
+from fastapi import Request
+from fastapi.responses import JSONResponse
+from sap import xssec
+import cfenv
 
 
 class InvestigatorExecutor(AgentExecutor):
@@ -125,13 +128,30 @@ handler = DefaultRequestHandler(
 )
 app = A2AFastAPIApplication(agent_card=agent_card, http_handler=handler).build()
 
-# Open CORS for all origins so browser-based A2A clients can reach this server.
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# Read the bound XSUAA service once at startup; every request is checked against it.
+env = cfenv.AppEnv()
+xsuaa_service = env.get_service(label="xsuaa")
+xsappname = xsuaa_service.credentials["xsappname"]
+
+
+@app.middleware("http")
+async def auth_middleware(request: Request, call_next):
+    # Agent discovery and health stay open so A2A clients (and Joule) can fetch the Agent Card unauthenticated.
+    if request.url.path in ("/health", "/.well-known/agent-card.json", "/.well-known/agent.json"):
+        return await call_next(request)
+
+    token = request.headers.get("authorization", "").removeprefix("Bearer ")
+    if not token:
+        return JSONResponse(status_code=401, content={"detail": "Missing token"})
+
+    try:
+        security_context = xssec.create_security_context(token, xsuaa_service.credentials)
+        if not security_context.check_scope(f"{xsappname}.run"):
+            return JSONResponse(status_code=403, content={"detail": "Missing required scope"})
+    except Exception as e:
+        return JSONResponse(status_code=401, content={"detail": str(e)})
+
+    return await call_next(request)
 
 
 @app.get("/health")

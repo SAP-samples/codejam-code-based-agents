@@ -659,3 +659,5 @@ User sees investigation result in Joule chat
 - [A2A Protocol Specification](https://a2a-protocol.org/latest/)
 - [SAP BTP Destinations Documentation](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/create-http-destinations)
 - [Blog: Joule A2A — Connect Code-Based Agents into Joule](https://community.sap.com/t5/technology-blog-posts-by-sap/joule-a2a-connect-code-based-agents-into-joule/ba-p/14329279)
+
+[Next exercise](10-secure-the-agent.md)

@@ -337,7 +337,7 @@ SAP-RPT-1 can be easily accessed via SAP Cloud SDK for AI. For further informati
 👉 Open your terminal in the virtual environment and install the SAP AI SDK:
 
 ```bash
-pip install sap-ai-sdk-gen
+pip install sap-ai-sdk-gen==6.10.0
 ```
 
 > 💡 This installs the [Cloud SDK for AI (Python)](https://help.sap.com/doc/generative-ai-hub-sdk/CLOUD/en-US/_reference/README_sphynx.html), which provides tools for document grounding, embeddings, retrieval, as well as rpt-1 predictions.

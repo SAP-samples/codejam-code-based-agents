@@ -477,7 +477,7 @@ In the following exercises, you will:
 
 **Issue**: `AttributeError: 'module' object has no attribute 'RetrievalAPIClient'`
 
-- **Solution**: Ensure you've installed the SAP AI SDK with `pip install sap-ai-sdk-gen` and that all imports are correct
+- **Solution**: Ensure you've installed the SAP AI SDK with `pip install sap-ai-sdk-gen==6.10.0` and that all imports are correct
 
 **Issue**: `Pipeline not found` or authentication error with grounding service
 
@@ -503,7 +503,7 @@ In the following exercises, you will:
 
 **Issue**: `ModuleNotFoundError: No module named 'gen_ai_hub'`
 
-- **Solution**: Ensure you've installed the SAP Cloud SDK for AI with `pip install sap-ai-sdk-gen`
+- **Solution**: Ensure you've installed the SAP Cloud SDK for AI with `pip install sap-ai-sdk-gen==6.10.0`
 
 ---
 

@@ -11,6 +11,7 @@ applications:
     command: python -m uvicorn server:app --host 0.0.0.0 --port $PORT --workers 1
     services:
       - generative-ai-hub
+      - investigator-crew-xsuaa-a2a
     env:
       LITELLM_PROVIDER: sap
       AICORE_RESOURCE_GROUP: ai-agents-codejam

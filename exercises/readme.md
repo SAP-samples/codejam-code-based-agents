@@ -28,6 +28,7 @@ Now that you understand the use case, choose your track and start the first exer
 - [Exercise 07 - Use your AI Agents to solve the crime](./Python/07-solve-the-crime.md)
 - [Exercise 08 - Deploy your agent to Cloud Foundry with A2A](./Python/08-deploy-agent-to-cf.md)
 - [Exercise 09 - Integrate your agent into SAP Joule](./Python/09-integrate-agent-into-joule.md)
+- [Exercise 10 - Secure the agent with XSUAA](./Python/10-secure-the-agent.md)
 
 ### Python (LangGraph + LiteLLM)
 
@@ -41,6 +42,7 @@ Now that you understand the use case, choose your track and start the first exer
 - [Exercise 07 - Use your AI Agents to solve the crime](./Python-LangGraph/07-solve-the-crime.md)
 - [Exercise 08 - Deploy your agent to Cloud Foundry with A2A](./Python-LangGraph/08-deploy-agent-to-cf.md)
 - [Exercise 09 - Integrate your agent into SAP Joule](./Python-LangGraph/09-integrate-agent-into-joule.md)
+- [Exercise 10 - Secure the agent with XSUAA](./Python-LangGraph/10-secure-the-agent.md)
 
 ### JavaScript (LangGraph + SAP Cloud SDK for AI)
 

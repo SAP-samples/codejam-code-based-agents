@@ -385,12 +385,12 @@ In the next exercise, you'll add the **Lead Detective Agent** who will synthesiz
 
   **macOS / Linux / BAS**
   ```bash
-  pip install litellm==1.82.6
+  pip install litellm==1.111.1
   ```
 
   **Windows (PowerShell)**
   ```powershell
-  pip install litellm==1.82.6
+  pip install litellm==1.111.1
   ```
 
 **Issue**: `Error: Model sap/sonar-pro not found`
