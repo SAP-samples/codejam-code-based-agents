@@ -38,6 +38,8 @@ Before we touch `server.py`, we'll define the security descriptor and create the
 
 > ☝️ Replace `[your-username]` with your unique identifier (the same one you used for the app name in Exercise 08). The `xsappname` must be unique within your subaccount.
 
+> 💡 From here on, every `cf` and `curl` command in this exercise runs in your **terminal** (BAS or local').
+
 👉 Create the XSUAA service instance:
 
 ```bash
@@ -141,31 +143,42 @@ Once deployment finishes, requests to the investigation endpoint require an `Aut
 
 ## Get an Access Token and Test
 
-To call the secured agent you need a token from your XSUAA instance. Create a service key, read its credentials, and request a token with the **client credentials** grant.
+To call the secured agent you need an access token from your XSUAA instance, obtained with the OAuth 2.0 **client credentials** grant.
 
-👉 Create and read a service key:
+👉 Create a service key on your XSUAA instance:
 
 ```bash
 cf create-service-key investigator-xsuaa-$(echo "$USER_NAME" | cut -d '@' -f 1 | tr -d '.') investigator-key
-cf service-key investigator-xsuaa-$(echo "$USER_NAME" | cut -d '@' -f 1 | tr -d '.') investigator-key
 ```
 
-This prints a `clientid`, `clientsecret`, and `url`. 👉 Request a token:
+👉 Run this block to read the key and exchange its credentials for a token. It pulls the `url`, `clientid`, and `clientsecret` from the service key automatically, so there is nothing to copy by hand:
 
 ```bash
-curl -s -X POST '<url>/oauth/token' \
-  -d 'grant_type=client_credentials' \
-  -d 'client_id=<clientid>' \
-  -d 'client_secret=<clientsecret>' | jq -r '.access_token'
+cf service-key investigator-xsuaa-$(echo "$USER_NAME" | cut -d '@' -f 1 | tr -d '.') investigator-key > /tmp/key.json
+
+URL=$(grep -m1 '"url"'           /tmp/key.json | sed -E 's/.*: *"([^"]+)".*/\1/')
+CID=$(grep -m1 '"clientid"'      /tmp/key.json | sed -E 's/.*: *"([^"]+)".*/\1/')
+CSEC=$(grep -m1 '"clientsecret"' /tmp/key.json | sed -E 's/.*: *"([^"]+)".*/\1/')
+
+TOKEN=$(curl -s -X POST "$URL/oauth/token" \
+  --data-urlencode 'grant_type=client_credentials' \
+  --data-urlencode "client_id=$CID" \
+  --data-urlencode "client_secret=$CSEC" | jq -r '.access_token')
+
+echo "$TOKEN"
+rm -f /tmp/key.json
 ```
 
-👉 Call the agent with that token in the `Authorization` header:
+A long `eyJ…` string means success — the token is now stored in the `TOKEN` shell variable for the next command.
+
+> 💡 **Two gotchas this avoids:** (1) the service key's `url` is the **authentication** host (`...authentication.eu10...`), which is *not* your agent's app URL — mixing them up returns a `404`; (2) we read the fields with `grep`/`sed` rather than `jq`, because the XSUAA key JSON contains certificate data that makes `jq` fail to parse.
+
+👉 Call your agent with the token in the `Authorization` header (replace `[your-username]` with your app route):
 
 ```bash
-curl --request POST \
-  --url https://investigator-crew-[your-username].cfapps.eu10-004.hana.ondemand.com/ \
-  --header 'authorization: Bearer <your-access-token>' \
-  --header 'content-type: application/json' \
+curl -s -X POST 'https://investigator-crew-[your-username].cfapps.eu10-004.hana.ondemand.com/' \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'content-type: application/json' \
   --data '{
   "jsonrpc": "2.0",
   "id": "33686a6b-ee4c-4a7a-86e3-83e2381665f2",
@@ -189,7 +202,7 @@ curl --request POST \
 
 ![Calling agent via OAuth](../data/images/calling-agent-oauth.png)
 
-👉 Try it **without** the `Authorization` header — you should get a `401 Missing token`. That's your proof the agent is now protected.
+👉 Try the same call **without** the `Authorization` header — you should get `401 {"detail":"Missing token"}`. That is your proof the agent is protected.
 
 ---
 
@@ -202,11 +215,52 @@ The Joule integration from Exercise 09 used a BTP Destination with `Authenticati
 | Field | Value |
 |---|---|
 | **Authentication** | `OAuth2ClientCredentials` |
-| **Token Service URL** | `<url>/oauth/token` (the `url` from your service key, with `/oauth/token` appended) |
-| **Client ID** | `clientid` from the service key |
-| **Client Secret** | `clientsecret` from the service key |
+| **Token Service URL** | `<url>/oauth/token` (the `url` from your `investigator-key` service key, with `/oauth/token` appended) |
+| **Client ID** | `clientid` from your `investigator-key` service key |
+| **Client Secret** | `clientsecret` from your `investigator-key` service key |
 
 > 💡 The destination now fetches a token automatically before each call, so Joule keeps working against the secured agent — no code change needed on the Joule side.
+
+---
+
+## Troubleshooting
+
+**Issue**: The agent returns `403 {"detail":"Missing required scope"}` even though you have a valid token.
+
+The token is valid but doesn't carry the `<xsappname>.run` scope the agent checks for. The usual cause: the XSUAA instance was created **without** the `-c xs-security.json` flag, so XSUAA auto-generated a scopeless application name.
+
+👉 Check the instance's `xsappname`:
+
+```bash
+cf service-key investigator-xsuaa-$(echo "$USER_NAME" | cut -d '@' -f 1 | tr -d '.') investigator-key | grep -i '"xsappname"'
+```
+
+- If it starts with **`na-`** (e.g. `na-76a28d3f-…`), the descriptor was never applied — that instance has no `.run` scope. This is the problem.
+- A correctly created instance shows `investigator-crew-…!t…`.
+
+You can't repair it with `cf update-service` — the `xsappname` is immutable (`Cannot change AppId`). You must delete and recreate the instance. `cf delete-service` is **asynchronous**, so wait for it to finish before recreating, or the recreate silently races the delete and nothing changes:
+
+```bash
+APP=investigator-crew-$(echo "$USER_NAME" | cut -d '@' -f 1 | tr -d '.')
+SVC=investigator-xsuaa-$(echo "$USER_NAME" | cut -d '@' -f 1 | tr -d '.')
+
+cf delete-service-key "$SVC" investigator-key -f 2>/dev/null
+cf unbind-service "$APP" "$SVC" 2>/dev/null
+cf delete-service "$SVC" -f
+until ! cf service "$SVC" >/dev/null 2>&1; do echo "still deleting..."; sleep 5; done
+
+# recreate WITH the descriptor — run from the folder containing xs-security.json
+cf create-service xsuaa application "$SVC" -c xs-security.json
+until cf service "$SVC" | grep -q "create succeeded"; do echo "still creating..."; sleep 5; done
+
+# rebind + restart so the app reads the new binding (no full redeploy needed)
+cf bind-service "$APP" "$SVC"
+cf restart "$APP"
+```
+
+👉 Recreate the service key, fetch a fresh token, and verify before retrying — the `xsappname` must now read `investigator-crew-…!t…`, not `na-…`.
+
+> 💡 To confirm the scope is in your token, decode its payload — the `scope` array should contain `<xsappname>.run`, not just `uaa.resource`.
 
 ---
 
