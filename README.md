@@ -44,6 +44,7 @@ If you are unsure which path to choose, ask the instructor for guidance.
 
 ### Python (CrewAI + LiteLLM)
 
+- [Start exercises](./exercises/readme.md)
 - [Exercise 00 - Understanding Generative AI Hub in SAP AI Core](./exercises/Python/00-understanding-genAI-hub.md)
 - [Exercise 01 - Setup SAP Business Application Studio and your personal development space](./exercises/Python/01-setup-dev-space.md)
 - [Exercise 02 - Build your first AI Agent](./exercises/Python/02-build-a-basic-agent.md)
@@ -57,6 +58,7 @@ If you are unsure which path to choose, ask the instructor for guidance.
 
 ### Python (LangGraph + LiteLLM)
 
+- [Start exercises](./exercises/readme.md)
 - [Exercise 00 - Understanding Generative AI Hub in SAP AI Core](./exercises/Python-LangGraph/00-understanding-genAI-hub.md)
 - [Exercise 01 - Setup SAP Business Application Studio and your personal development space](./exercises/Python-LangGraph/01-setup-dev-space.md)
 - [Exercise 02 - Build your first AI Agent](./exercises/Python-LangGraph/02-build-a-basic-agent.md)
@@ -70,6 +72,7 @@ If you are unsure which path to choose, ask the instructor for guidance.
 
 ### JavaScript (LangGraph + SAP Cloud SDK for AI)
 
+- [Start exercises](./exercises/readme.md)
 - [Exercise 00 - Understanding Generative AI Hub in SAP AI Core](./exercises/JavaScript/00-understanding-genAI-hub.md)
 - [Exercise 01 - Setup SAP Business Application Studio and your personal development space](./exercises/JavaScript/01-setup-dev-space.md)
 - [Exercise 02 - Build your first AI Agent](./exercises/JavaScript/02-build-a-basic-agent.md)

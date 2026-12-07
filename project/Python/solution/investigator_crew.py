@@ -35,7 +35,7 @@ def call_rpt1(payload: dict) -> str:
         JSON string with predicted insurance values and item categories.
     """
     try:
-        response = rpt1_client.predict(body=payload, model_name="sap-rpt-1-large")
+        response = rpt1_client.predict(body=payload, model_name="sap-rpt-1.6")
         if response:
             return json.dumps(response.json(), indent=2)
         else:

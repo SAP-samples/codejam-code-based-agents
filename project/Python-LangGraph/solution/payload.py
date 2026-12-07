@@ -12,7 +12,11 @@ payload = {
                     "prediction_placeholder": "[PREDICT]",
                     "task_type": "classification",
                 },
-            ]
+            ],
+            "explanations": {
+                "top_column_scores": 3,
+                "top_relevant_context_rows": 2,
+            },
         },
         "index_column": "ITEM_ID",
         "rows": [

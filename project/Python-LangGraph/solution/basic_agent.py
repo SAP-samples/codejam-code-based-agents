@@ -25,7 +25,7 @@ class AgentState(TypedDict):
 def call_rpt1(payload: dict) -> str:
     """Call the SAP RPT-1 model to predict missing insurance values and item categories."""
     try:
-        response = rpt1_client.predict(body=payload, model_name="sap-rpt-1-large")
+        response = rpt1_client.predict(body=payload, model_name="sap-rpt-1.6")
         if response:
             return json.dumps(response.model_dump(), indent=2)
         else:
@@ -49,7 +49,7 @@ def appraiser_node(state: AgentState) -> dict:
 
     response = model.invoke([
         SystemMessage(content=system_prompt),
-        HumanMessage(content=f"Here are the RPT-1 predictions for the stolen items. Write a professional appraisal summary:\n\n{rpt1_result}"),
+        HumanMessage(content=f"Here are the RPT-1 predictions for the stolen items. Write a professional appraisal summary including the explainability results of the model:\n\n{rpt1_result}"),
     ])
 
     appraisal_result = response.content

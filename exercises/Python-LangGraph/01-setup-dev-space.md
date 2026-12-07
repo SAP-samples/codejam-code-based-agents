@@ -135,10 +135,10 @@ _Windows (Command Prompt)_
 
 ![venv](/exercises/data/images/venv.png)
 
-👉 Install LangGraph, LangChain, LiteLLM, and python-dotenv using the following `pip install` command:
+👉 Install LangGraph, LangChain, LiteLLM, python-dotenv, and the SAP Cloud SDK for AI using the following `pip install` command:
 
 ```bash
-python3 -m pip install langgraph==1.1.10 langchain-core==1.8.5 langchain-litellm==0.12.0 litellm==1.111.1 python-dotenv==1.2.4
+python3 -m pip install langgraph==1.1.10 langchain-core==1.8.5 langchain-litellm==0.12.0 litellm==1.111.1 python-dotenv==1.2.4 sap-ai-sdk-gen==6.10.0
 ```
 
 > In case you see a message in BAS asking you to create an isolated environment, click on `Don't show again`.

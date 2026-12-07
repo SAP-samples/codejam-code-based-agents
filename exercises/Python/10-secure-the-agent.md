@@ -215,9 +215,9 @@ The Joule integration from Exercise 09 used a BTP Destination with `Authenticati
 | Field | Value |
 |---|---|
 | **Authentication** | `OAuth2ClientCredentials` |
-| **Token Service URL** | `<url>/oauth/token` (the `url` from your service key, with `/oauth/token` appended) |
-| **Client ID** | `clientid` from the service key |
-| **Client Secret** | `clientsecret` from the service key |
+| **Token Service URL** | `<url>/oauth/token` (the `url` from your `investigator-key` service key, with `/oauth/token` appended) |
+| **Client ID** | `clientid` from your `investigator-key` service key |
+| **Client Secret** | `clientsecret` from your `investigator-key` service key |
 
 > 💡 The destination now fetches a token automatically before each call, so Joule keeps working against the secured agent — no code change needed on the Joule side.
 

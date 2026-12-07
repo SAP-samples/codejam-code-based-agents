@@ -172,7 +172,7 @@ def appraiser_node(state: AgentState) -> dict:
 
         response = model.invoke([
             SystemMessage(content=APPRAISER_AGENT["prompt"]),
-            HumanMessage(content=f"Here are the RPT-1 predictions. Write a professional appraisal summary:\n\n{rpt1_result}"),
+            HumanMessage(content=f"Here are the RPT-1 predictions. Write a professional appraisal summary including the explainability results of the model:\n\n{rpt1_result}"),
         ])
 
         appraisal_result = response.content
@@ -254,6 +254,15 @@ def lead_detective_node(state: AgentState) -> dict:
 ```
 
 > 💡 **Each node gets only the tools it needs.** The appraiser calls `call_rpt1`, the analyst calls `call_grounding_service`. This is the principle of least privilege — nodes can only do what their role requires.
+
+> 💡 **What is RPT-1.6 explainability?**
+>
+> SAP-RPT-1.6 can return explanation data alongside its predictions. When enabled, the response includes:
+>
+> - **`top_column_scores`** — which input columns (e.g. `RARITY_SCORE`, `CONDITION_SCORE`) had the most influence on each prediction, expressed as attention-based importance scores
+> - **`top_relevant_context_rows`** — which rows from your input dataset were most similar to the item being predicted, as zero-based row indices
+>
+> This tells you *why* the model predicted a value, not just *what* it predicted — useful for auditing and explaining decisions to stakeholders.
 
 #### Part 5: Wire the Graph
 
