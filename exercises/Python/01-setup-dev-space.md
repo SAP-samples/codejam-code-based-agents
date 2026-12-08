@@ -147,7 +147,7 @@ _Windows (Command Prompt)_
 👉 Install `LiteLLM`, `CrewAI`, and `python-dotenv` Python packages using the following `pip install` command:
 
 ```bash
-pip install --require-virtualenv litellm==1.111.1 crewai==1.15.47 python-dotenv==1.2.4
+pip install --require-virtualenv --upgrade litellm==1.111.1 crewai==1.15.47 python-dotenv==1.2.4 "cryptography<51"
 ```
 
 ## Let's start coding
