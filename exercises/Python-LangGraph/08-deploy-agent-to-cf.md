@@ -300,7 +300,7 @@ applications:
     disk_quota: 2048M
     instances: 1
     buildpacks:
-      - https://github.com/cloudfoundry/python-buildpack/releases/download/v1.8.43/python-buildpack-cflinuxfs4-v1.8.43.zip
+      - https://github.com/cloudfoundry/python-buildpack/releases/download/v1.9.10/python-buildpack-cflinuxfs4-v1.9.10.zip
     health-check-type: http
     health-check-http-endpoint: /health
     timeout: 180
@@ -311,7 +311,7 @@ applications:
       LITELLM_PROVIDER: sap
       AICORE_RESOURCE_GROUP: ai-agents-codejam
       RPT1_DEPLOYMENT_URL: <YOUR_RPT1_DEPLOYMENT_URL>
-      BP_PYTHON_VERSION: "3.13.11"
+      BP_PYTHON_VERSION: "3.13.18"
 ```
 
 > ⚠️ **You must replace the placeholder value:**
@@ -341,10 +341,8 @@ applications:
 👉 Create a new file [`/project/Python-LangGraph/starter-project/runtime.txt`](/project/Python-LangGraph/starter-project/runtime.txt):
 
 ```
-python-3.13.x
+python-3.13.18
 ```
-
-> 💡 The `x` is a wildcard — CF picks the latest patch version of Python 3.13.
 
 ---
 
