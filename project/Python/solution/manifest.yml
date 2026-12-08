@@ -4,7 +4,7 @@ applications:
     disk_quota: 2048M
     instances: 1
     buildpacks:
-      - https://github.com/cloudfoundry/python-buildpack/releases/download/v1.8.43/python-buildpack-cflinuxfs4-v1.8.43.zip
+      - https://github.com/cloudfoundry/python-buildpack/releases/download/v1.9.10/python-buildpack-cflinuxfs4-v1.9.10.zip
     health-check-type: http
     health-check-http-endpoint: /health
     timeout: 180
@@ -16,4 +16,4 @@ applications:
       LITELLM_PROVIDER: sap
       AICORE_RESOURCE_GROUP: ai-agents-codejam
       CREWAI_TRACING_ENABLED: "false"
-      BP_PYTHON_VERSION: "3.13.11"
+      BP_PYTHON_VERSION: "3.13.18"
