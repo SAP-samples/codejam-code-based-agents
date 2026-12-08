@@ -61,7 +61,6 @@ AICORE_CLIENT_ID="sb-3c636fc2-d352-496a-851d-7a7d6005dcd4!b505946|aicore!b540"
 AICORE_CLIENT_SECRET="#####"
 AICORE_RESOURCE_GROUP="ai-agents-codejam"
 AICORE_BASE_URL="https://api.ai.prod.eu-central-1.aws.ml.hana.ondemand.com"
-RPT1_DEPLOYMENT_URL="https://api.ai.prod.eu-central-1.aws.ml.hana.ondemand.com/v2/inference/deployments/###/predict"
 ```
 
 👉 You will need to UPDATE these variables but keep the given structure. The correct information you can find in the SAP AI Core service-key in your BTP cockpit.
@@ -74,7 +73,6 @@ RPT1_DEPLOYMENT_URL="https://api.ai.prod.eu-central-1.aws.ml.hana.ondemand.com/v
 
 👉 Make sure the correct resource group `AICORE_RESOURCE_GROUP` is assigned, we will use `ai-agents-codejam` for this CodeJam.
 
-> ☝️ You will update the `RPT-1_DEPLOYMENT_URL` in a later exercise.
 
 ## Create a Python virtual environment and install LangGraph dependencies
 

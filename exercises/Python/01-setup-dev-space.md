@@ -50,7 +50,7 @@ https://github.com/SAP-samples/codejam-code-based-agents.git
 
 ## Configure the connection details to Generative AI Hub
 
-👉 Create a new file `.env` in the [/project/Python/starter-project/.env](/project/Python/starter-project/.env) directory (click on the link to create the file, if these instructions are open in the SAP BAS).
+👉 Create a new file `.env` in the [/project/Python/starter-project/.env](/project/Python/starter-project/.env) directory.
 
 👉 Add the following keys and values to your `.env` file:
 
@@ -144,10 +144,10 @@ _Windows (Command Prompt)_
 
 ![venv](/exercises/data/images/venv.png)
 
-👉 Install `LiteLLM`, `CrewAI`, and `python-dotenv` Python packages using the following `pip install` command:
+👉 Install `LiteLLM`, `CrewAI`, `python-dotenv`, and the SAP Cloud SDK for AI using the following `pip install` command:
 
 ```bash
-pip install --require-virtualenv --upgrade litellm==1.111.1 crewai==1.15.47 python-dotenv==1.2.4 "cryptography<51"
+pip install --require-virtualenv --upgrade litellm==1.111.1 crewai==1.15.47 python-dotenv==1.2.4 "cryptography<51" sap-ai-sdk-gen==6.10.0
 ```
 
 ## Let's start coding

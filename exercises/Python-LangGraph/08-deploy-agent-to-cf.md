@@ -318,7 +318,6 @@ applications:
     env:
       LITELLM_PROVIDER: sap
       AICORE_RESOURCE_GROUP: ai-agents-codejam
-      RPT1_DEPLOYMENT_URL: <YOUR_RPT1_DEPLOYMENT_URL>
       BP_PYTHON_VERSION: "3.13.18"
 ```
 

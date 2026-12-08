@@ -18,6 +18,9 @@ from a2a.types import (
     AgentCapabilities,
     AgentSkill,
 )
+
+from fastapi.middleware.cors import CORSMiddleware
+
 from investigator_graph import investigator_graph
 from payload import payload
 
@@ -134,6 +137,13 @@ handler = DefaultRequestHandler(
     task_store=InMemoryTaskStore(),
 )
 app = A2AFastAPIApplication(agent_card=agent_card, http_handler=handler).build()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Read the bound XSUAA service once at startup; every request is checked against it.
 env = cfenv.AppEnv()

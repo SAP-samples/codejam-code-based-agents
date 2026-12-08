@@ -309,13 +309,9 @@ applications:
     env:
       LITELLM_PROVIDER: sap
       AICORE_RESOURCE_GROUP: ai-agents-codejam
-      RPT1_DEPLOYMENT_URL: <YOUR_RPT1_DEPLOYMENT_URL>
       CREWAI_TRACING_ENABLED: "false"
       BP_PYTHON_VERSION: "3.13.18"
 ```
-
-> ⚠️ **You must replace the placeholder value:**
-> - `RPT1_DEPLOYMENT_URL` — The same deployment URL you used in Exercise 03. Copy it from your local `.env` file.
 
 > 💡 **Understanding each field:**
 >

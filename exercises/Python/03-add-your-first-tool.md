@@ -332,16 +332,6 @@ python basic_agent.py
 
 SAP-RPT-1 can be easily accessed via SAP Cloud SDK for AI. For further information, refer to the [SAP Cloud SDK for AI Documentation](https://help.sap.com/doc/generative-ai-hub-sdk/CLOUD/en-US/_reference/gen_ai_hub.html#sap-rpt-1-models)
 
-### Step 0: Install and Import Required SAP Cloud SDK for AI Libraries
-
-👉 Open your terminal in the virtual environment and install the SAP AI SDK:
-
-```bash
-pip install sap-ai-sdk-gen==6.10.0
-```
-
-> 💡 This installs the [Cloud SDK for AI (Python)](https://help.sap.com/doc/generative-ai-hub-sdk/CLOUD/en-US/_reference/README_sphynx.html), which provides tools for document grounding, embeddings, retrieval, as well as rpt-1 predictions.
-
 ### Step 1: Build the Function for the Tool
 
 To add a custom tool to an agent, you create a function that encapsulates the functionality you want to expose. This function will be available for the agent to call when completing its task.
