@@ -56,6 +56,7 @@ import os
 from a2a.server.agent_execution import AgentExecutor, RequestContext
 from a2a.server.apps.jsonrpc import A2AFastAPIApplication
 from a2a.server.events import EventQueue
+from fastapi.middleware.cors import CORSMiddleware
 from a2a.server.request_handlers import DefaultRequestHandler
 from a2a.server.tasks import InMemoryTaskStore
 from a2a.types import (
@@ -224,6 +225,13 @@ handler = DefaultRequestHandler(
     task_store=InMemoryTaskStore(),
 )
 app = A2AFastAPIApplication(agent_card=agent_card, http_handler=handler).build()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/health")
