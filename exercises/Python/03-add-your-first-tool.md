@@ -506,21 +506,7 @@ if __name__ == "__main__":
     main()
 ```
 
-### Step 4: Update the .env File with the Correct SAP-RPT-1 URL
-
-👉 Go to [SAP AI Launchpad](https://genai-codejam-luyq1wkg.ai-launchpad.prod.eu-central-1.aws.ai-prod.cloud.sap/aic/index.html#/workspaces&/a/detail/TwoColumnsMidExpanded/?workspace=codejam&resourceGroup=ai-agents-codejam)
-
-☝️ In this subaccount the connection between the SAP AI Core service instance and the SAP AI Launchpad application is already established. Otherwise you would have to add a new AI runtime using the SAP AI Core service key information.
-
-> DO NOT USE THE `default` RESOURCE GROUP!
-
-👉 Go to **Workspaces**.
-
-👉 Select your workspace (like `codejam`) and your resource group `ai-agents-codejam`.
-
-👉 Make sure it is set as a context. The proper name of the context, like `codejam (ai-agents-codejam)` should show up at the top next to SAP AI Launchpad.
-
-### Step 5: Run Your Crew With the RPT-1 Tool
+### Step 4: Run Your Crew With the RPT-1 Tool
 
 👉 Run your crew to test it.
 

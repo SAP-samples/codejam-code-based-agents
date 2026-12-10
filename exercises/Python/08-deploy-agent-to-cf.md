@@ -562,7 +562,7 @@ flowchart TD
 
 **Issue**: App crashes immediately after startup
 
-- **Solution**: You likely have a missing environment variable. Check `cf logs investigator-crew-<YOUR NAME> --recent` for `KeyError` or `AttributeError`. Verify all `env:` values in `manifest.yml` are set, especially `RPT1_DEPLOYMENT_URL`.
+- **Solution**: You likely have a missing environment variable. Check `cf logs investigator-crew-<YOUR NAME> --recent` for `KeyError` or `AttributeError`. Verify all `env:` values in `manifest.yml` are set.
 
 **Issue**: `.env` was accidentally uploaded and credentials are exposed
 

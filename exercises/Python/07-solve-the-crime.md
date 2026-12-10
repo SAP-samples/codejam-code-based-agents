@@ -333,7 +333,7 @@ solve_crime:
 
 - **Solution**: Ensure:
   - The Loss Appraiser Agent has `tools=[call_rpt1]` assigned
-  - Your `.env` file contains valid RPT-1 deployment URL and credentials
+  - Your `.env` file contains valid credentials
   - The payload structure matches the RPT-1 API specification
 
 **Issue**: Grounding search returns no relevant documents

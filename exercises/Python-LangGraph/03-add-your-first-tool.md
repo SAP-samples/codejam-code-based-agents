@@ -257,7 +257,7 @@ For more complex scenarios where LLM-driven tool selection is needed, LangGraph 
 
 **Issue**: `Error calling RPT-1: ...`
 
-- **Solution**: Check your `.env` for valid `AICORE_*` credentials and that `RPT1_DEPLOYMENT_URL` is set.
+- **Solution**: Check your `.env` for valid `AICORE_*` credentials.
 
 ---
 
