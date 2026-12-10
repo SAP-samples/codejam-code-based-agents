@@ -15,5 +15,4 @@ applications:
     env:
       LITELLM_PROVIDER: sap
       AICORE_RESOURCE_GROUP: ai-agents-codejam
-      RPT1_DEPLOYMENT_URL: https://api.ai.prod.eu-central-1.aws.ml.hana.ondemand.com/v2/inference/deployments/d67ab78ae72fd41d/predict
       BP_PYTHON_VERSION: "3.13.18"

@@ -318,12 +318,8 @@ applications:
     env:
       LITELLM_PROVIDER: sap
       AICORE_RESOURCE_GROUP: ai-agents-codejam
-      RPT1_DEPLOYMENT_URL: <YOUR_RPT1_DEPLOYMENT_URL>
       BP_PYTHON_VERSION: "3.13.18"
 ```
-
-> ⚠️ **You must replace the placeholder value:**
-> - `RPT1_DEPLOYMENT_URL` — The same deployment URL you used in Exercise 03. Copy it from your local `.env` file.
 
 > 💡 **Understanding each field:**
 >
@@ -571,7 +567,7 @@ flowchart TD
 
 **Issue**: App crashes immediately after startup
 
-- **Solution**: Check `cf logs investigator-graph-<YOUR NAME> --recent` for `KeyError` or `AttributeError`. Verify all `env:` values in `manifest.yml` are set, especially `RPT1_DEPLOYMENT_URL`.
+- **Solution**: Check `cf logs investigator-graph-<YOUR NAME> --recent` for `KeyError` or `AttributeError`. Verify all `env:` values in `manifest.yml` are set.
 
 **Issue**: `.env` was accidentally uploaded and credentials are exposed
 

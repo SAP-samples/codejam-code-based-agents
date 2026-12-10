@@ -332,16 +332,6 @@ python basic_agent.py
 
 SAP-RPT-1 can be easily accessed via SAP Cloud SDK for AI. For further information, refer to the [SAP Cloud SDK for AI Documentation](https://help.sap.com/doc/generative-ai-hub-sdk/CLOUD/en-US/_reference/gen_ai_hub.html#sap-rpt-1-models)
 
-### Step 0: Install and Import Required SAP Cloud SDK for AI Libraries
-
-👉 Open your terminal in the virtual environment and install the SAP AI SDK:
-
-```bash
-pip install sap-ai-sdk-gen==6.10.0
-```
-
-> 💡 This installs the [Cloud SDK for AI (Python)](https://help.sap.com/doc/generative-ai-hub-sdk/CLOUD/en-US/_reference/README_sphynx.html), which provides tools for document grounding, embeddings, retrieval, as well as rpt-1 predictions.
-
 ### Step 1: Build the Function for the Tool
 
 To add a custom tool to an agent, you create a function that encapsulates the functionality you want to expose. This function will be available for the agent to call when completing its task.
@@ -516,21 +506,7 @@ if __name__ == "__main__":
     main()
 ```
 
-### Step 4: Update the .env File with the Correct SAP-RPT-1 URL
-
-👉 Go to [SAP AI Launchpad](https://genai-codejam-luyq1wkg.ai-launchpad.prod.eu-central-1.aws.ai-prod.cloud.sap/aic/index.html#/workspaces&/a/detail/TwoColumnsMidExpanded/?workspace=codejam&resourceGroup=ai-agents-codejam)
-
-☝️ In this subaccount the connection between the SAP AI Core service instance and the SAP AI Launchpad application is already established. Otherwise you would have to add a new AI runtime using the SAP AI Core service key information.
-
-> DO NOT USE THE `default` RESOURCE GROUP!
-
-👉 Go to **Workspaces**.
-
-👉 Select your workspace (like `codejam`) and your resource group `ai-agents-codejam`.
-
-👉 Make sure it is set as a context. The proper name of the context, like `codejam (ai-agents-codejam)` should show up at the top next to SAP AI Launchpad.
-
-### Step 5: Run Your Crew With the RPT-1 Tool
+### Step 4: Run Your Crew With the RPT-1 Tool
 
 👉 Run your crew to test it.
 

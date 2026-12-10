@@ -14,18 +14,6 @@ In LangGraph, **tools are plain Python functions** — there is no special decor
 
 ---
 
-## Step 0: Install and Import Required SAP Cloud SDK for AI Libraries
-
-👉 If you haven't installed the SAP AI SDK yet, run:
-
-```bash
-pip install --require-virtualenv sap-ai-sdk-gen==6.10.0
-```
-
-> 💡 This installs the [SAP Cloud SDK for AI (Python) - generative](https://help.sap.com/doc/generative-ai-hub-sdk/CLOUD/en-US/_reference/README_sphynx.html), which provides tools for document grounding, embeddings, retrieval, as well as RPT-1 predictions.
-
----
-
 ## Step 1: Create the Payload Data File
 
 The RPT-1 model needs a structured dataset of stolen items to predict missing insurance values and categories.
@@ -269,7 +257,7 @@ For more complex scenarios where LLM-driven tool selection is needed, LangGraph 
 
 **Issue**: `Error calling RPT-1: ...`
 
-- **Solution**: Check your `.env` for valid `AICORE_*` credentials and that `RPT1_DEPLOYMENT_URL` is set.
+- **Solution**: Check your `.env` for valid `AICORE_*` credentials.
 
 ---
 
