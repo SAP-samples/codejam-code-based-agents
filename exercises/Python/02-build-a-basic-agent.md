@@ -62,7 +62,7 @@ appraiser_agent = Agent(
 )
 ```
 
-> 👆 You might have noticed that the properties of the agent are defined in natural language. This is because the LLM is reading the properties of the agent in natural language to understand what the agent does, what it goal is and it's goal.
+> 👆 You might have noticed that the properties of the agent are defined in natural language. This is because the LLM is reading the properties of the agent in natural language to understand what the agent does, what its goal is and its backstory.
 
 ### Step 3: Configuring a Task
 
